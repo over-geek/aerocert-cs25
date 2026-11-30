@@ -21,7 +21,7 @@ public class ManifestGraphMapper {
           "ElectricalBus",
           "EssentialBus",
           "EmergencyBus",
-          "FlighControlComputer",
+          "FlightControlComputer",
           "SubsystemElement"
   );
 
