@@ -35,7 +35,7 @@ AeroCert CS-25 is a full-stack aerospace systems engineering workbench that vali
 └────────────────────────────────────┬────────────────────────────────────┘
                                      │ REST / JSON (/api/v1)
 ┌────────────────────────────────────▼────────────────────────────────────┐
-│                    Spring Boot 3.4 Verification API                     │
+│                    Spring Boot Verification API                     │
 │  • ManifestController & ComplianceController                            │
 │  • ManifestSessionService (Isolated In-Memory Verification Sessions)    │
 │  • ManifestGraphMapper (JSON DTO <-> Apache Jena RDF Model)             │
