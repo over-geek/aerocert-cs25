@@ -21,7 +21,6 @@ const api = async <T>(path: string, init?: RequestInit): Promise<T> => {
 }
 
 export const complianceApi = {
-  evaluateDefault: () => api<SessionEvaluationResponse>('/compliance/evaluate', { method: 'POST' }),
   evaluate: (manifestId: string) => api<SessionEvaluationResponse>(`/compliance/evaluate/${encodeURIComponent(manifestId)}`, { method: 'POST' }),
   uploadManifest: (payload: ManifestPayload) => api<SessionEvaluationResponse>('/manifests', { method: 'POST', body: JSON.stringify(payload) }),
   patchComponent: (manifestId: string, componentId: string, patch: ComponentPatchRequest) => api<SessionEvaluationResponse>(`/manifests/${encodeURIComponent(manifestId)}/components/${encodeURIComponent(componentId)}`, { method: 'PATCH', body: JSON.stringify(patch) }),
