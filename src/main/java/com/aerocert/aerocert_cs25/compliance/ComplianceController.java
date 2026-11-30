@@ -13,11 +13,6 @@ public class ComplianceController {
     this.sessionService = sessionService;
   }
 
-  @PostMapping("/evaluate")
-  public SubsystemManifest.SessionEvaluationResponse evaluateDefault() {
-    return sessionService.getSession("default");
-  }
-
   @PostMapping("/evaluate/{manifestId}")
   public SubsystemManifest.SessionEvaluationResponse evaluateByManifestId(
           @PathVariable String manifestId
