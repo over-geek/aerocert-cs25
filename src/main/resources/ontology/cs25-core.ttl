@@ -1,0 +1,75 @@
+@prefix ac:   <http://aerocert.aero/cs25/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://aerocert.aero/cs25/ontology>
+    a owl:Ontology ;
+    rdfs:label "AeroCert CS-25 Subpart F Core Ontology" ;
+    rdfs:comment "Core classes and properties for EASA CS-25 / FAA Part 25 electrical and bay verification." .
+
+# --- Classes ---
+
+ac:SubsystemElement a owl:Class ;
+    rdfs:label "Subsystem Element" .
+
+ac:PowerSource a owl:Class ;
+    rdfs:subClassOf ac:SubsystemElement ;
+    rdfs:label "Power Source" .
+
+ac:Generator a owl:Class ;
+    rdfs:subClassOf ac:PowerSource ;
+    rdfs:label "Generator" .
+
+ac:Battery a owl:Class ;
+    rdfs:subClassOf ac:PowerSource ;
+    rdfs:label "Battery" .
+
+ac:ElectricalBus a owl:Class ;
+    rdfs:subClassOf ac:SubsystemElement ;
+    rdfs:label "Electrical Bus" .
+
+ac:EssentialBus a owl:Class ;
+    rdfs:subClassOf ac:ElectricalBus ;
+    rdfs:label "Essential Bus" .
+
+ac:EmergencyBus a owl:Class ;
+    rdfs:subClassOf ac:EssentialBus ;
+    rdfs:label "Emergency Bus" .
+
+ac:InstallationBay a owl:Class ;
+    rdfs:label "Installation Bay" .
+
+# --- Object Properties (Relationships Between Nodes) ---
+
+ac:feedsPowerTo a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain ac:PowerSource ;
+    rdfs:range ac:ElectricalBus ;
+    rdfs:label "feeds power to" .
+
+ac:fedByPower a owl:ObjectProperty ;
+    owl:inverseOf ac:feedsPowerTo ;
+    rdfs:label "fed by power" .
+
+ac:locatedInBay a owl:ObjectProperty ;
+    rdfs:domain ac:SubsystemElement ;
+    rdfs:range ac:InstallationBay ;
+    rdfs:label "located in bay" .
+
+ac:isolatedFrom a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain ac:SubsystemElement ;
+    rdfs:range ac:SubsystemElement ;
+    rdfs:label "isolated from" .
+
+# --- Datatype Properties (Scalar Attributes) ---
+
+ac:ratedVoltage a owl:DatatypeProperty ;
+    rdfs:domain ac:SubsystemElement ;
+    rdfs:range xsd:integer ;
+    rdfs:label "rated voltage (V)" .
+
+ac:enduranceMinutes a owl:DatatypeProperty ;
+    rdfs:domain ac:Battery ;
+    rdfs:range xsd:integer ;
+    rdfs:label "endurance (minutes)" .

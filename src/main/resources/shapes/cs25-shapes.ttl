@@ -1,0 +1,56 @@
+@prefix ac:    <http://aerocert.aero/cs25/ontology#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Rule 1: Battery endurance evidence & minimum threshold (e.g., CS 25.1351(d) emergency battery capability)
+ac:BatteryEndurancePresenceShape
+    a sh:NodeShape ;
+    sh:targetClass ac:Battery ;
+    ac:ruleCode "CS25-1351D-ENDURANCE-EVIDENCE" ;
+    ac:clauseRef "CS 25.1351(d) / Part 25.1351(d)" ;
+    rdfs:label "Battery endurance evidence must be declared" ;
+    sh:property [
+        sh:path ac:enduranceMinutes ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Missing required ac:enduranceMinutes evidence for battery." ;
+    ] .
+
+ac:BatteryEnduranceValueShape
+    a sh:NodeShape ;
+    sh:targetClass ac:Battery ;
+    ac:ruleCode "CS25-1351D-ENDURANCE-MIN" ;
+    ac:clauseRef "CS 25.1351(d) / Part 25.1351(d)" ;
+    rdfs:label "Battery endurance must be at least 30 minutes" ;
+    sh:property [
+        sh:path ac:enduranceMinutes ;
+        sh:minInclusive 30 ;
+        sh:message "Battery endurance is below the required 30-minute minimum." ;
+    ] .
+
+# Rule 2: Every ElectricalBus (including inferred EmergencyBus / EssentialBus) must have a power feed and bay
+ac:BusPowerFeedShape
+    a sh:NodeShape ;
+    sh:targetClass ac:ElectricalBus ;
+    ac:ruleCode "CS25-1355-POWER-FEED" ;
+    ac:clauseRef "CS 25.1355 / Part 25.1355" ;
+    rdfs:label "Electrical bus must have at least one power source feed" ;
+    sh:property [
+        sh:path ac:fedByPower ;
+        sh:minCount 1 ;
+        sh:message "Missing power feed (ac:fedByPower / ac:feedsPowerTo) for electrical bus." ;
+    ] .
+
+ac:SubsystemBayAssignmentShape
+    a sh:NodeShape ;
+    sh:targetClass ac:SubsystemElement ;
+    ac:ruleCode "CS25-1309-BAY-ASSIGNMENT" ;
+    ac:clauseRef "CS 25.1309 / Part 25.1309" ;
+    rdfs:label "Subsystem element must be assigned to an installation bay" ;
+    sh:property [
+        sh:path ac:locatedInBay ;
+        sh:minCount 1 ;
+        sh:message "Missing installation bay assignment (ac:locatedInBay)." ;
+    ] .
